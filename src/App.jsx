@@ -779,11 +779,13 @@ export default function App() {
   }, []);
 
   const booking = pickPageBooking(matchedBookings.length > 1 ? matchedBookings : savedBookings, now, openedAtRef.current);
-  const personalReady = false;
+  const personalReady = Boolean(lock && now >= lock.start + PERSONAL_HOLD_MS);
   const shownIdRef = useRef('');
-  shownIdRef.current = booking?.id || '';
-  const startMs = booking ? Date.parse(booking.startTime) : NaN;
-  const upcoming = booking;
+  shownIdRef.current = lock?.id || booking?.id || '';
+  const startMs = lock ? lock.start : (booking ? Date.parse(booking.startTime) : NaN);
+  const upcoming = lock
+    ? { id: lock.id, name: lock.name, email: lock.email, startTime: new Date(lock.start).toISOString() }
+    : booking;
   const userName = upcoming?.name || '';
   const nameLetter = (userName.trim().split(/\s+/)[0] || '').charAt(0).toUpperCase();
   const email = upcoming?.email || '';
@@ -791,7 +793,7 @@ export default function App() {
   const clientName = [upcoming?.name, organizationName].filter(Boolean).join(` ${t('and')} `);
   const meetTitle = clientName || t('noMeeting');
   const scheduleLabel = t('scheduledFor');
-  const waitingUntil = startMs + 10 * 60 * 1000;
+  const waitingUntil = startMs + (lock ? PERSONAL_HOLD_MS : 10 * 60 * 1000);
   const waitingNow = Boolean(
     Number.isFinite(startMs)
     && upcoming
@@ -799,7 +801,7 @@ export default function App() {
     && now >= startMs - WAITING_LEAD_MS
     && now < waitingUntil
   );
-  const joinReady = Boolean(Number.isFinite(startMs) && upcoming && now >= startMs - JOIN_NOW_BEFORE_MS);
+  const joinReady = personalReady || Boolean(Number.isFinite(startMs) && (lock || upcoming) && now >= startMs - JOIN_NOW_BEFORE_MS);
   const aloneOnReturn = verifiedOnOpenRef.current && waitingNow;
   const waitingHost = organizationName || 'Michael';
   const waitingLine = t('waiting', { name: waitingHost });
