@@ -556,7 +556,7 @@ function DeviceSelect({ icon, label, options, value, onChange, meter, meterStrea
 
 const JOIN_NOW_BEFORE_MS = 30 * 60 * 1000;
 const PERSONAL_HOLD_MS = 7 * 60 * 1000;
-const WAITING_LEAD_MS = 15 * 1000;
+const WAITING_LEAD_MS = 2 * 60 * 1000;
 const LOCK_WINDOW_MS = 10 * 60 * 1000;
 
 function formatFullDate(startMs, locale) {
