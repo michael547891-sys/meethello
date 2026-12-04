@@ -2353,7 +2353,7 @@ button:active,
     font-size: clamp(11px, 3vw, 12px);
     line-height: 1.35;
   }
-  .avatar { width: 28px; height: 28px; font-size: 13px; }
+  .avatar { display: none; }
 
   .main {
     --side-pad: clamp(16px, 18vw, 80px);
