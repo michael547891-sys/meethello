@@ -787,8 +787,8 @@ export default function App() {
     ? { id: lock.id, name: lock.name, email: lock.email, startTime: new Date(lock.start).toISOString() }
     : booking;
   const userName = upcoming?.name || '';
-  const nameLetter = (userName.trim().split(/\s+/)[0] || '').charAt(0).toUpperCase();
   const email = upcoming?.email || '';
+  const nameLetter = email.trim().charAt(0).toUpperCase();
   const organizationName = upcoming ? 'Michael' : '';
   const clientName = [upcoming?.name, organizationName].filter(Boolean).join(` ${t('and')} `);
   const meetTitle = clientName || t('noMeeting');
@@ -1946,7 +1946,7 @@ export default function App() {
                     <div className="schedule-when is-alone">{t('noOneElse')}</div>
                   ) : waitingNow ? (
                     <div className="schedule-when is-holding is-waiting">
-                      <span className="wait-avatar"><img src="/michael-avatar.png" alt="" /></span>
+                      <span className="wait-avatar"><img src="/michael-avatar.png?v=2" alt="" /></span>
                       <span>{waitingLine}</span>
                     </div>
                   ) : (

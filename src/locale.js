@@ -37,7 +37,7 @@ const COPY = {
     scheduledFor: 'Scheduled for',
     phoneError: "Error! Your phone can't access this meeting.",
     tryingToJoin: 'Trying to join',
-    waiting: '{name} is in meeting. Waiting for you.',
+    waiting: '{name} is in this call',
     joinNow: 'Join now',
     joinAnyway: 'Join anyway',
     companion: 'Use Companion mode',
