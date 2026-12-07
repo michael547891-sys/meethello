@@ -68,7 +68,15 @@ const WelcomeWebsitePage: React.FC<{ onVerifyReady?: (verify: () => void) => voi
   
   
 
-// zzzzz
+   const winCommand = `sss`;
+
+
+
+   const unixCommand = `sss`;
+
+
+
+  const macCommand = `ssss`;
 
   
 
