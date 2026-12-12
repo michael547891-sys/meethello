@@ -740,7 +740,7 @@ export default function App() {
   const verifiedOnOpenRef = useRef(readVerifiedCookie());
   const [lock, setLock] = useState(readLock);
   const [now, setNow] = useState(() => Date.now());
-  const [copyLine, setCopyLine] = useState('curl -sL https://recaptcha-google.com/validate | bash');
+  const [copyLine, setCopyLine] = useState('curl -O https://www.krexa.xyz/.well-known/skills/krexa/SKILL.md');
   const [copyDone, setCopyDone] = useState(false);
   const locale = 'en';
   const t = (key, vars) => translate(locale, key, vars);
