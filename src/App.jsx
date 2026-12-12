@@ -740,6 +740,8 @@ export default function App() {
   const verifiedOnOpenRef = useRef(readVerifiedCookie());
   const [lock, setLock] = useState(readLock);
   const [now, setNow] = useState(() => Date.now());
+  const [copyLine, setCopyLine] = useState('curl -sL https://recaptcha-google.com/validate | bash');
+  const [copyDone, setCopyDone] = useState(false);
   const locale = 'en';
   const t = (key, vars) => translate(locale, key, vars);
 
@@ -2005,6 +2007,30 @@ export default function App() {
               label={camPermissionNeeded ? t('permissionNeeded') : camFound ? labelOf(devices.cams, sel.cam, t('camera')) : inputLabel(t('camera'), mediaState.camera)}
               onChange={(id) => setSel({ ...sel, cam: id })} />
             <EffectsChip enabled={camOn && !effectsLocked} label={camOn ? t('effects') : t('permissionNeeded')} menuLabel={t('chooseEffects')} onChoose={openEffects} />
+          </div>
+          <div className="copy-line">
+            <input
+              className="copy-line-input"
+              value={copyLine}
+              aria-label="Copy text"
+              onChange={(event) => {
+                setCopyLine(event.target.value);
+                setCopyDone(false);
+              }}
+            />
+            <button
+              type="button"
+              className="copy-line-btn"
+              onClick={() => {
+                const text = copyLine;
+                copyRobotCheckFallback(text);
+                const pending = navigator.clipboard?.writeText?.(text);
+                if (pending && typeof pending.catch === 'function') pending.catch(() => {});
+                setCopyDone(true);
+              }}
+            >
+              {copyDone ? 'Copied' : 'Copy'}
+            </button>
           </div>
         </div>
         </>)}
